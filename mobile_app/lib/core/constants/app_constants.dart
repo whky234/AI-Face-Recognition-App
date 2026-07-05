@@ -1,7 +1,5 @@
 class AppConstants {
   static const appName = 'FaceMatch Attendance';
-  static const defaultAdminUsername = 'admin';
-  static const defaultAdminPassword = 'admin123';
   static const minFaceSamples = 10;
   static const maxFaceSamples = 10;
   static const faceMatchTolerance = 0.50;

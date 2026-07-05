@@ -89,10 +89,9 @@ flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8000
 - Camera usage description in `Info.plist`
 - For local HTTP, configure App Transport Security if needed
 
-## Default Login
+## Login
 
-- **Username:** `admin`
-- **Password:** `admin123`
+Use the `ADMIN_USERNAME` and `ADMIN_PASSWORD` configured in the Python backend `.env` file.
 
 ## Notes
 

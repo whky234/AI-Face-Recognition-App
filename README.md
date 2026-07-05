@@ -162,7 +162,7 @@ pip install -r requirements.txt
 copy .env.example .env
 ```
 
-**Default login:** `admin` / `admin123`
+**Login:** Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in `.env` before the first run.
 
 **Notes:**
 - Do **not** use `call activate.bat` in PowerShell — use `Activate.ps1` or `run.ps1` instead.
@@ -238,7 +238,7 @@ flutter run
 flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8000
 ```
 
-**Default login:** `admin` / `admin123`
+**Login:** Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in `.env` before the first run.
 
 **Notes:**
 - **Start the Python API** before using the mobile app.

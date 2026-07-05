@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/constants/app_constants.dart';
 import '../../blocs/auth/auth_bloc.dart';
 
 class LoginPage extends StatefulWidget {
@@ -13,8 +12,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final _userCtrl = TextEditingController(text: AppConstants.defaultAdminUsername);
-  final _passCtrl = TextEditingController(text: AppConstants.defaultAdminPassword);
+  final _userCtrl = TextEditingController();
+  final _passCtrl = TextEditingController();
 
   @override
   void dispose() {

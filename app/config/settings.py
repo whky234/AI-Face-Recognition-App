@@ -45,8 +45,8 @@ class Settings:
     database_url: str = "sqlite:///data/attendance.db"
 
     secret_key: str = "change-me"
-    admin_username: str = "admin"
-    admin_password: str = "admin123"
+    admin_username: str = ""
+    admin_password: str = ""
 
     face_match_tolerance: float = 0.45
     face_strict_mode: bool = True
@@ -98,8 +98,8 @@ def get_settings() -> Settings:
         project_root=root,
         database_url=os.getenv("DATABASE_URL", "sqlite:///data/attendance.db"),
         secret_key=os.getenv("SECRET_KEY", "change-me"),
-        admin_username=os.getenv("ADMIN_USERNAME", "admin"),
-        admin_password=os.getenv("ADMIN_PASSWORD", "admin123"),
+        admin_username=os.getenv("ADMIN_USERNAME", ""),
+        admin_password=os.getenv("ADMIN_PASSWORD", ""),
         face_match_tolerance=_float(os.getenv("FACE_MATCH_TOLERANCE"), 0.45),
         face_strict_mode=_bool(os.getenv("FACE_STRICT_MODE"), True),
         min_face_samples=_int(os.getenv("MIN_FACE_SAMPLES"), 10),

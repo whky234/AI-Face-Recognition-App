@@ -11,21 +11,10 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(this._local);
 
   final HiveLocalDataSource _local;
-  final _uuid = const Uuid();
 
   @override
   Future<void> ensureDefaultAdmin() async {
-    if (_local.admin.isEmpty) {
-      final hash = BCrypt.hashpw(
-        AppConstants.defaultAdminPassword,
-        BCrypt.gensalt(),
-      );
-      await _local.admin.put('default', {
-        'id': _uuid.v4(),
-        'username': AppConstants.defaultAdminUsername,
-        'passwordHash': hash,
-      });
-    }
+    // Offline admin accounts must be provisioned explicitly; no default credentials.
   }
 
   @override

@@ -31,6 +31,10 @@ class AuthService:
     def ensure_default_admin(self) -> None:
         settings = get_settings()
         if self.repo.count() == 0:
+            if not settings.admin_username or not settings.admin_password:
+                raise ValueError(
+                    "ADMIN_USERNAME and ADMIN_PASSWORD must be set in .env before first run"
+                )
             admin = Admin(
                 username=settings.admin_username,
                 password_hash=self.hash_password(settings.admin_password),

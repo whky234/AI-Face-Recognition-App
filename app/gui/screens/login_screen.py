@@ -3,7 +3,6 @@
 from PyQt5.QtCore import Qt, pyqtSignal
 from PyQt5.QtWidgets import QFormLayout, QLabel, QLineEdit, QMessageBox, QPushButton, QVBoxLayout, QWidget
 
-from app.config.settings import get_settings
 from app.controllers.app_controller import AppController
 from app.utils.exceptions import AuthenticationError
 
@@ -14,7 +13,6 @@ class LoginScreen(QWidget):
     def __init__(self, controller: AppController) -> None:
         super().__init__()
         self.controller = controller
-        settings = get_settings()
         layout = QVBoxLayout(self)
         layout.setAlignment(Qt.AlignCenter)
 
@@ -28,7 +26,6 @@ class LoginScreen(QWidget):
         form = QFormLayout(form_widget)
         self.username_input = QLineEdit()
         self.username_input.setPlaceholderText("Username")
-        self.username_input.setText(settings.admin_username)
         self.password_input = QLineEdit()
         self.password_input.setPlaceholderText("Password")
         self.password_input.setEchoMode(QLineEdit.Password)
